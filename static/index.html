@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>spin — find music through music</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<!-- NAV: always visible -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#" onclick="goHome()">HOME</a></li>
+    <li><a href="#" onclick="showSongList()">MY PICKS</a></li>
+  </ul>
+  <div class="nav-logo">spin</div>
+  <button class="lofi-toggle" id="lofi-toggle" onclick="toggleLofi()">
+    <div class="lofi-dot"></div>
+    <span class="lofi-label">lofi radio</span>
+  </button>
+</nav>
+
+<!-- MAIN: body content swaps here -->
+<main>
+
+  <!-- LANDING VIEW -->
+  <div id="view-landing" class="active">
+    <div class="landing-hero">
+      <h1 class="landing-question">so, what's the mood?</h1>
+      <div class="search-wrap">
+        <input class="search-input" id="search-input" type="text"
+               placeholder="ENTER SONG NAME HERE" autocomplete="off" />
+        <div class="dropdown" id="dropdown"></div>
+      </div>
+      <p class="landing-tagline">your way to find music through music</p>
+    </div>
+
+    <div class="cd-stage">
+      <div class="marquee-wrap">
+        <div class="marquee-track">
+          <span>LISTEN TO TRACKS THAT MAKE YOU EXCITED</span>
+          <span>✦</span>
+          <span>FIND MUSIC THAT MATCHES YOUR MOOD</span>
+          <span>✦</span>
+          <span>LISTEN TO TRACKS THAT MAKE YOU EXCITED</span>
+          <span>✦</span>
+          <span>FIND MUSIC THAT MATCHES YOUR MOOD</span>
+          <span>✦</span>
+        </div>
+      </div>
+      <div class="cd-container">
+        <img src="static/CD.png" alt="CD" class="cd" id="cd" />
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS VIEW -->
+  <div id="view-results">
+    <div class="results-layout">
+      <div>
+        <div class="results-header">
+          <h2 class="results-title">recommended tracks</h2>
+          <span class="source-badge" id="source-badge">knn</span>
+        </div>
+        <div id="track-list"></div>
+        <div class="spin-again-wrap">
+          <button class="spin-again-btn" id="spin-again">
+            <span class="lbl left">SPIN</span>
+            <span class="spin-again-gap">
+              <img src="static/CD.png" alt="" class="spin-again-cd" />
+            </span>
+            <span class="lbl right">AGAIN</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="album-display">
+        <div class="album-cover-wrap">
+          <img class="album-cover" id="album-cover" src="" alt="" />
+        </div>
+        <div class="album-meta">
+          <div class="album-track-name" id="album-track-name"></div>
+          <div class="album-artist" id="album-artist"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SONG LIST VIEW -->
+  <div id="view-songlist">
+    <div class="songlist-header">
+      <h2 class="songlist-title">my picks</h2>
+      <span class="songlist-count" id="songlist-count">0 songs</span>
+    </div>
+    <div id="songlist-items">
+      <div class="songlist-empty">no hearted songs yet — go find some!</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER: always visible -->
+<footer>
+  Built &amp; designed by Rafia Mobashira ©
+</footer>
+
+<div id="spotify-player" class="spotify-player">
+  <button class="spotify-player-close" id="spotify-close">✕</button>
+  <iframe id="spotify-iframe"
+    src=""
+    width="100%" height="80"
+    frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy">
+  </iframe>
+</div>
+<script src="static/app.js"></script>
+</body>
+</html>
