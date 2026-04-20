@@ -1,4 +1,4 @@
-# Spin 
+# Spin
 ### Music Recommendation Engine
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
@@ -6,23 +6,30 @@
 ![Scikit-Learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
 ![Spotify](https://img.shields.io/badge/Spotify-1DB954?logo=spotify&logoColor=white)
 
+A content-based music recommender that surfaces sonically similar tracks using a K-Nearest Neighbors model trained on Spotify audio features. Input a song, get five recommendations based on audio feature similarity across 114,000+ tracks.
 
-A content-based music recommender that surfaces sonically similar tracks using a K-Nearest Neighbors model trained on Spotify audio features. Takes a song as input and returns five recommendations based on audio feature similarity across a dataset of 114,000+ tracks. For songs outside the dataset, the system falls back to GPT-4o-mini, with results enriched via the Spotify API.
-
-Built as a personal project to explore ML-based recommendation systems and full-stack development.
+🔗 **Live Demo: [spin-dmpk.onrender.com](https://spin-dmpk.onrender.com)** *(first load may take ~30 seconds on Render's free tier)*
 
 ---
 
-## Demo
+## Project Background
 
-🔗 **Live demo:** [spin-dmpk.onrender.com](https://spin-dmpk.onrender.com)
-> Hosted on Render's free tier — may take ~30 seconds to wake up on first load.
+Most music recommendation systems rely on collaborative filtering — surfacing tracks that users with similar taste have listened to. This project takes a different approach: pure content-based filtering using Spotify's audio features to find songs that sound alike, regardless of listening history or popularity.
 
-1. Type a song name into the search bar (e.g. `Blinding Lights` or `Blinding Lights - The Weeknd`)
-2. Select a track from the dropdown or press Enter
-3. The CD spins while recommendations are generated
-4. Click any track card to preview it via the Spotify embed player
-5. Heart songs to save them to your picks list
+The KNN model is trained on nine audio features including danceability, energy, valence, and tempo. For songs outside the dataset, the system falls back to GPT-4o-mini, with results enriched via the Spotify API for album art and preview playback.
+
+---
+
+## How It Works
+
+1. User searches for a song by name or artist
+2. If found in the dataset, the KNN model returns the 5 most similar tracks by cosine distance across audio features
+3. Track metadata, album art, and preview URLs are fetched via the Spotify API
+4. If the track is not in the dataset, GPT-4o-mini suggests similar songs, which are then enriched with Spotify metadata
+5. Users can preview tracks via the Spotify embed player and save favorites to a picks list
+
+<img src="spin_demo_1.png" width="800">
+<img src="spin_demo_2.png" width="800">
 
 ---
 
@@ -31,6 +38,11 @@ Built as a personal project to explore ML-based recommendation systems and full-
 **Source:** [Spotify Tracks Dataset](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset) (Kaggle, via maharshipandya)
 
 **Size:** 114,000+ tracks after deduplication
+
+**Preprocessing:**
+- Dropped rows with missing `track_name`, `artists`, or `album_name`
+- Deduplicated on `(track_name, artists)`
+- Features normalized with `StandardScaler` before model fitting
 
 **Features used for similarity:**
 
@@ -46,11 +58,6 @@ Built as a personal project to explore ML-based recommendation systems and full-
 | `loudness` | Overall loudness in decibels |
 | `speechiness` | Presence of spoken words in a track |
 
-**Preprocessing:**
-- Dropped rows with missing `track_name`, `artists`, or `album_name`
-- Deduplicated on `(track_name, artists)`
-- Features normalized with `StandardScaler` before model fitting
-
 ---
 
 ## Tech Stack
@@ -61,29 +68,28 @@ Built as a personal project to explore ML-based recommendation systems and full-
 | ML Model | scikit-learn (KNN), pandas, joblib |
 | Music Metadata | Spotify Web API (Spotipy) |
 | Fallback Recommendations | OpenAI GPT-4o-mini |
-| Frontend | Plain HTML, CSS, JavaScript |
+| Frontend | HTML, CSS, JavaScript |
 | Deployment | Render |
 
 ---
 
-## How It Works
+## Project Structure
 
-### Model
-
-The KNN model is trained on Spotify's audio feature vectors, including:
-
-- `danceability`, `energy`, `valence`
-- `tempo`, `acousticness`, `instrumentalness`
-- `loudness`, `speechiness`, `liveness`
-
-Features are normalized using `StandardScaler` before fitting. At inference time, the query song's feature vector is retrieved from the dataset and its 5 nearest neighbors are returned by cosine distance.
-
-### Recommendation Pipeline
-
-1. **Search** — user queries are matched against the dataset by track name and optionally artist
-2. **KNN lookup** — if found, the model returns the 5 most similar songs by audio feature distance
-3. **Spotify enrichment** — album art, preview URLs, and track IDs are fetched via the Spotify API
-4. **ChatGPT fallback** — if the track is not in the dataset, GPT-4o-mini suggests similar songs which are then enriched with Spotify metadata
+```
+spin/
+├── app.py                  # FastAPI application and API routes
+├── requirements.txt
+├── static/
+│   ├── index.html
+│   ├── style.css
+│   ├── app.js
+│   └── CD.png
+└── model/
+    ├── knn_model.joblib    # Trained KNN model
+    ├── scaler.joblib       # Fitted StandardScaler
+    ├── songs.parquet       # Song dataset (114k tracks)
+    └── features.json       # Feature column names
+```
 
 ---
 
@@ -120,26 +126,6 @@ The application will be available at [http://localhost:8000](http://localhost:80
 
 ---
 
-## Project Structure
-
-```
-spin/
-├── app.py                  # FastAPI application and API routes
-├── requirements.txt
-├── static/
-│   ├── index.html
-│   ├── style.css
-│   ├── app.js
-│   └── CD.png
-└── model/
-    ├── knn_model.joblib    # trained KNN model
-    ├── scaler.joblib       # fitted StandardScaler
-    ├── songs.parquet       # song dataset (114k tracks)
-    └── features.json       # feature column names
-```
-
----
-
 ## License
 
-This project is licensed under the MIT License.
+MIT License
